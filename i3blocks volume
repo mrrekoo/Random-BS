@@ -1,0 +1,10 @@
+#!/bin/bash
+
+out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+volume=$(awk '{printf "%d", $2 * 100}' <<< "$out")
+
+if [[ "$out" == *"[MUTED]"* ]]; then
+    echo "  muted"
+else
+    echo "  ${volume}%"
+fi
